@@ -1,0 +1,128 @@
+/* 1. Temel Ayarlar ve Fontlar */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at center, #1a1a2e, #000000); /* Uzay efekti */
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* 2. Ana Kapsayıcı (Flexbox ile Düzen) */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    background: rgba(255, 255, 255, 0.05); /* Cam efekti */
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    gap: 30px;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.2);
+}
+
+/* 3. Sol Menü (Gezegen Butonları) */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+    justify-content: center;
+}
+
+.planet-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 15px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+    text-align: left;
+}
+
+.planet-btn:hover, .planet-btn.active {
+    background: linear-gradient(90deg, #ff4b1f, #ff9068);
+    border-color: transparent;
+    transform: translateX(10px);
+}
+
+/* 4. Sağ İçerik Alanı */
+.content {
+    flex: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#planet-img {
+    width: 250px;
+    height: 250px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+    animation: float 6s ease-in-out infinite; /* Süzülme animasyonu */
+    transition: transform 0.5s ease;
+}
+
+h1 { margin-bottom: 5px; font-size: 2.5rem; text-transform: uppercase; letter-spacing: 2px; }
+p { color: #ccc; line-height: 1.6; }
+
+/* İstatistik Kutuları */
+.stats {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    width: 100%;
+    justify-content: center;
+}
+
+.stat-box {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-box span { display: block; font-size: 0.8rem; color: #888; }
+.stat-box strong { font-size: 1.2rem; color: #ff9068; }
+
+/* Hesaplayıcı */
+.calculator {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+}
+
+input {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-align: center;
+    outline: none;
+}
+input:focus { background: rgba(255, 255, 255, 0.2); }
+
+#result { margin-top: 10px; color: #00d2ff; font-weight: bold; }
+
+/* 5. Süzülme Animasyonu */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* 6. Mobil Uyumluluk */
+@media (max-width: 768px) {
+    .container { flex-direction: column; }
+    .sidebar { flex-direction: row; overflow-x: auto; padding-bottom: 10px; }
+    .planet-btn { flex: 1; white-space: nowrap; text-align: center; }
+    .planet-btn:hover { transform: translateY(-5px); }
+}

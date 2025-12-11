@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceXplorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="sidebar">
+            <button class="planet-btn active" onclick="changePlanet('mars')">Mars</button>
+            <button class="planet-btn" onclick="changePlanet('dunya')">Dünya</button>
+            <button class="planet-btn" onclick="changePlanet('jupiter')">Jüpiter</button>
+            <button class="planet-btn" onclick="changePlanet('saturn')">Satürn</button>
+        </div>
+
+        <div class="content">
+            <img id="planet-img" src="https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg" alt="Gezegen">
+            
+            <h1 id="planet-name">MARS</h1>
+            <p id="planet-desc">Kızıl Gezegen olarak bilinir. Yüzeyi demir oksit tozlarıyla kaplıdır.</p>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <span>Sıcaklık</span>
+                    <strong id="planet-temp">-63°C</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Yerçekimi</span>
+                    <strong id="planet-gravity">3.7</strong> m/s²
+                </div>
+            </div>
+
+            <div class="calculator">
+                <input type="number" id="user-weight" placeholder="Kilonuzu girin (kg)" oninput="calculateWeight()">
+                <div id="result">Bu gezegendeki kilonuz: -- kg</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
